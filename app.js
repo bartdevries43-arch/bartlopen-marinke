@@ -837,12 +837,14 @@ function renderBadges(stats) {
 }
 
 function renderInfo() {
+  /* Open kaarten blijven open als de lijst opnieuw wordt getekend. */
+  const open = new Set([...document.querySelectorAll("#infoList details[open]")].map((d) => d.dataset.i));
+  const eerste = !document.querySelector("#infoList details");
   $("infoList").innerHTML = INFO.map((c, i) => `
-    <article class="info-card reveal" style="--i:${i}">
-      <span class="info-icon">${c.icon}</span>
-      <h4>${c.title}</h4>
+    <details class="info-card" data-i="${i}" ${(eerste && i === 0) || open.has(String(i)) ? "open" : ""}>
+      <summary><span class="info-icon">${c.icon}</span><span class="info-title">${c.title}</span></summary>
       <ul>${c.items.map((t) => `<li>${t}</li>`).join("")}</ul>
-    </article>`).join("");
+    </details>`).join("");
 }
 
 /* ----- Snelknop: gelijk naar je trainingen ------------------------------ */
