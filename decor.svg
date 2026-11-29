@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 62" preserveAspectRatio="none">
+  <g fill="#000">
+    <!-- zonnetje -->
+    <circle cx="330" cy="18" r="9" fill-opacity="0.55"/>
+    <!-- achterste heuvels -->
+    <path fill-opacity="0.5" d="M0 62 V40 Q60 18 130 34 Q190 46 250 28 Q320 10 400 32 V62 Z"/>
+    <!-- voorste heuvels -->
+    <path d="M0 62 V50 Q70 36 150 48 Q220 58 290 44 Q350 34 400 46 V62 Z"/>
+    <!-- boompjes -->
+    <path d="M40 46 L46 30 L52 46 Z"/><rect x="45" y="46" width="2" height="4"/>
+    <path d="M56 46 L61 34 L66 46 Z"/>
+    <path d="M232 52 L238 36 L244 52 Z"/><rect x="237" y="52" width="2" height="3"/>
+    <path d="M248 50 L253 38 L258 50 Z"/>
+    <path d="M362 44 L367 30 L372 44 Z"/>
+  </g>
+</svg>

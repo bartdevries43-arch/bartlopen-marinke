@@ -698,3 +698,71 @@ body.print-schema .naar-trainingen { display: none !important; }
 .chart:has(.bar:nth-child(24)) { gap: 3px; }
 .chart:has(.bar:nth-child(24)) .bar:nth-child(even) .bar-x { visibility: hidden; }
 .chart:has(.bar:nth-child(34)) { gap: 2px; }
+
+/* ===== Design v6 · zoals de hoofdapp (Rotterdam) ===== */
+/* Diepere, warmere kleuren in de eigen tint van deze app */
+:root {
+  --bg-0: #20131a;
+  --bg-1: #2e1a25;
+  --card: #3e2334;
+  --card-2: #4a2a40;
+  --line: color-mix(in srgb, var(--pastel-pink) 18%, rgba(255, 255, 255, 0.06));
+  --dv-a: var(--pastel-pink);
+  --dv-b: var(--pastel-blue);
+  --dv-c: var(--pastel-purple);
+}
+body {
+  background:
+    radial-gradient(90% 50% at 0% -6%, color-mix(in srgb, var(--dv-a) 34%, transparent), transparent 62%),
+    radial-gradient(70% 46% at 104% 22%, color-mix(in srgb, var(--dv-b) 26%, transparent), transparent 64%),
+    radial-gradient(80% 40% at 100% -4%, color-mix(in srgb, var(--dv-c) 20%, transparent), transparent 60%),
+    radial-gradient(110% 55% at 10% 70%, color-mix(in srgb, var(--dv-a) 11%, transparent), transparent 62%),
+    radial-gradient(120% 70% at 60% 118%, color-mix(in srgb, var(--dv-c) 26%, transparent), transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--dv-a) 10%, var(--bg-1)) 0%, var(--bg-1) 38%, var(--bg-0) 100%);
+  background-attachment: fixed;
+}
+.topbar { background: linear-gradient(180deg, color-mix(in srgb, var(--bg-1) 92%, transparent) 55%, transparent); }
+.topbar h1 {
+  background: linear-gradient(100deg, var(--ink) 10%, color-mix(in srgb, var(--dv-a) 55%, #fff) 58%, color-mix(in srgb, var(--dv-b) 55%, #fff) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+/* Hero: rand in de kleuren van de app, gloed, en een silhouet onderin */
+.hero {
+  border: 1.5px solid transparent;
+  padding-bottom: 74px;
+  background:
+    linear-gradient(150deg, color-mix(in srgb, var(--dv-a) 22%, transparent), color-mix(in srgb, var(--dv-b) 9%, transparent) 48%, color-mix(in srgb, var(--dv-c) 15%, transparent) 100%) padding-box,
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(140deg, color-mix(in srgb, var(--dv-a) 85%, transparent), color-mix(in srgb, var(--dv-b) 55%, transparent) 50%, color-mix(in srgb, var(--dv-c) 75%, transparent)) border-box;
+  box-shadow: 0 22px 50px color-mix(in srgb, var(--dv-a) 16%, transparent), 0 10px 30px rgba(0, 0, 0, 0.42);
+}
+.hero-glow { pointer-events: none; background: radial-gradient(circle, color-mix(in srgb, var(--dv-b) 48%, transparent), color-mix(in srgb, var(--dv-a) 22%, transparent) 38%, transparent 68%); }
+.hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; pointer-events: none;
+  background: linear-gradient(90deg, var(--dv-a), var(--dv-b) 55%, var(--dv-c)); opacity: 0.45;
+  -webkit-mask: url("decor.svg") center bottom / 100% 100% no-repeat;
+  mask: url("decor.svg") center bottom / 100% 100% no-repeat;
+}
+.hero-subgoal { border-color: color-mix(in srgb, var(--dv-a) 32%, transparent); background: linear-gradient(100deg, color-mix(in srgb, var(--dv-a) 14%, transparent), color-mix(in srgb, var(--dv-b) 10%, transparent) 60%, color-mix(in srgb, var(--dv-c) 10%, transparent)); }
+/* Stats: elk getal met een eigen kleurstreepje */
+.stat-tile { position: relative; overflow: hidden; }
+.stat-tile::before { content: ""; position: absolute; left: 18%; right: 18%; top: 0; height: 3px; border-radius: 0 0 4px 4px; background: var(--st, var(--dv-a)); }
+.stat-tile:nth-child(1) { --st: var(--dv-a); }
+.stat-tile:nth-child(2) { --st: var(--dv-b); }
+.stat-tile:nth-child(3) { --st: var(--dv-c); }
+.stat-tile:nth-child(4) { --st: color-mix(in srgb, var(--dv-a) 50%, var(--dv-b)); }
+/* Kaarten: zacht lichtrandje bovenin */
+.panel, .week-card, .stat-tile { background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 38%), var(--card); }
+.panel-head::before { content: ""; align-self: center; flex: none; width: 4px; height: 14px; border-radius: 4px; background: linear-gradient(180deg, var(--dv-a), var(--dv-b)); }
+.phase-head { display: flex; align-items: center; gap: 10px; }
+.phase-head::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--dv-a) 55%, transparent), color-mix(in srgb, var(--dv-b) 25%, transparent), transparent); }
+.week-card.is-current {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--dv-a) 9%, transparent), transparent 40%) padding-box,
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(120deg, var(--dv-a), var(--dv-b) 55%, var(--dv-c)) border-box;
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--dv-a) 20%, transparent), var(--shadow-md);
+}
+.naar-trainingen .nt-pijl { box-shadow: 0 6px 16px color-mix(in srgb, var(--dv-a) 40%, transparent); }
+@media (prefers-reduced-motion: reduce) { .hero-glow { animation: none; } }
