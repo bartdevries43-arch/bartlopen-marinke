@@ -1,5 +1,5 @@
 /* Eenvoudige offline-cache voor Run Coach. Verhoog CACHE bij elke update. */
-const CACHE = "bartlopen-marinke-interval-uitleg-1-p2-u2-race-m2-kuiprun-bugfix-schuifmelding-opslag-netjes2-rec-smal-najaar-wk-opslag3-kop-tr-d6-ct-ct2-ct3-ct4-r2";
+const CACHE = "bartlopen-marinke-interval-uitleg-1-p2-u2-race-m2-kuiprun-bugfix-schuifmelding-opslag-netjes2-rec-smal-najaar-wk-opslag3-kop-tr-d6-ct-ct2-ct3-ct4-r3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -9,6 +9,8 @@ const ASSETS = [
   "./gevoel.js?v=gv2",
   "./weekrapport.css?v=wr1",
   "./weekrapport.js?v=wr1",
+  "./stemcoach.css?v=sc1",
+  "./stemcoach.js?v=sc1",
   "./coach.jpg",
   "./coach-logo.png",
   "./bartlopen-runcoach.png",
